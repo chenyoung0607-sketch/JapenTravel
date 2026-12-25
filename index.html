@@ -22,6 +22,19 @@
         .airport-name { font-size: 0.75rem; color: #888; }
         .flight-path { flex: 1; text-align: center; position: relative; color: var(--primary-color); font-size: 1.2rem; }
         .flight-path::after { content: "✈️"; display: block; font-size: 1rem; }
+        .flight-legs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 8px; }
+        .flight-leg-box { background: #fdfbf7; border: 1.5px solid #e0e0e0; border-left: 5px solid var(--primary-color); border-radius: 10px; padding: 12px 14px; }
+        .flight-leg-box.ret { border-left-color: #2196f3; }
+        .flight-leg-title { font-size: 0.85rem; font-weight: bold; color: var(--btn-color); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #ddd; padding-bottom: 5px; }
+        .flight-leg-box.ret .flight-leg-title { color: #1565c0; }
+        .flight-seg { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; font-size: 0.88rem; }
+        .flight-seg + .flight-seg { border-top: 1px dotted #e0e0e0; margin-top: 4px; padding-top: 8px; }
+        .flight-pt { flex: 1; }
+        .flight-pt.right { text-align: right; }
+        .flight-time { font-size: 1.05rem; font-weight: 700; color: #333; line-height: 1.2; }
+        .flight-loc { font-size: 0.78rem; color: #666; }
+        .flight-arrow { color: var(--primary-color); font-weight: bold; font-size: 0.9rem; flex-shrink: 0; }
+        .flight-leg-box.ret .flight-arrow { color: #2196f3; }
         .progress-container { position: fixed; top: 0; z-index: 2000; width: 100%; height: 6px; background: transparent; }
         .progress-bar { height: 6px; background: linear-gradient(to right, var(--soft-color), var(--primary-color)); width: 0%; border-radius: 0 3px 3px 0; box-shadow: 0 0 8px rgba(216, 27, 96, 0.5); }
 
@@ -147,23 +160,72 @@
 
     <main>
         <section class="flight-dashboard">
-            <div style="text-align:center; margin-bottom:10px; color:#888; font-size:0.9rem;">🎫 航班與住宿據點總覽</div>
+            <div style="text-align:center; margin-bottom:10px; color:#888; font-size:0.9rem;">🎫 航班資訊（日期・時間・地點）與住宿據點總覽</div>
             <div class="ticket-card" style="border-top: 5px solid var(--primary-color);">
                 <div class="ticket-header">
                     <div>
-                        <div class="flight-no">2027 富士之美 ‧ 初春賞櫻 11 日行 (11天10夜)</div>
-                        <div class="day-date">去程 2/25 ‧ 桃園 (TPE 11:30) ➔ 那霸轉機 (OKA 15:55) ➔ 羽田 (HND 21:05)<br>回程 3/07 ‧ 羽田 (HND 14:05) ➔ 那霸轉機 (OKA 17:00) ➔ 台中清泉崗 (RMQ 20:50)</div>
+                        <div class="flight-no">✈️ 航班資訊一覽表 (2027/02/25 – 2027/03/07)</div>
+                        <div class="day-date">去程：桃園 ➔ 那霸 ➔ 羽田 ｜ 回程：羽田 ➔ 那霸 ➔ 臺中</div>
                     </div>
                 </div>
-                <div class="ticket-body">
-                    <div class="airport-info">
-                        <div class="airport-code">TPE ➔ HND</div>
-                        <div class="airport-name">桃園經那霸 ‧ 羽田入境</div>
+                <div class="flight-legs">
+                    <!-- 去程 -->
+                    <div class="flight-leg-box">
+                        <div class="flight-leg-title">
+                            <span>🛫 去程航班</span>
+                            <span>2027/02/25 (四)</span>
+                        </div>
+                        <div class="flight-seg">
+                            <div class="flight-pt">
+                                <div class="flight-time">13:30</div>
+                                <div class="flight-loc">臺灣桃園國際機場 (TPE)<br><small>11:30 抵達機場</small></div>
+                            </div>
+                            <div class="flight-arrow">➔</div>
+                            <div class="flight-pt right">
+                                <div class="flight-time">15:55</div>
+                                <div class="flight-loc">那霸機場 (OKA)</div>
+                            </div>
+                        </div>
+                        <div class="flight-seg">
+                            <div class="flight-pt">
+                                <div class="flight-time">18:55</div>
+                                <div class="flight-loc">那霸機場 (OKA)<br><small>16:55 轉國內線</small></div>
+                            </div>
+                            <div class="flight-arrow">➔</div>
+                            <div class="flight-pt right">
+                                <div class="flight-time">21:05</div>
+                                <div class="flight-loc">東京國際機場 / 羽田 (HND)</div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flight-path">➔</div>
-                    <div class="airport-info">
-                        <div class="airport-code">HND ➔ RMQ</div>
-                        <div class="airport-name">羽田經那霸 ‧ 台中返國</div>
+                    <!-- 回程 -->
+                    <div class="flight-leg-box ret">
+                        <div class="flight-leg-title">
+                            <span>🛬 回程航班</span>
+                            <span>2027/03/07 (日)</span>
+                        </div>
+                        <div class="flight-seg">
+                            <div class="flight-pt">
+                                <div class="flight-time">14:05</div>
+                                <div class="flight-loc">東京國際機場 / 羽田 (HND)</div>
+                            </div>
+                            <div class="flight-arrow">➔</div>
+                            <div class="flight-pt right">
+                                <div class="flight-time">17:00</div>
+                                <div class="flight-loc">那霸機場 (OKA)</div>
+                            </div>
+                        </div>
+                        <div class="flight-seg">
+                            <div class="flight-pt">
+                                <div class="flight-time">20:00</div>
+                                <div class="flight-loc">那霸機場 (OKA)<br><small>18:00 轉國際線</small></div>
+                            </div>
+                            <div class="flight-arrow">➔</div>
+                            <div class="flight-pt right">
+                                <div class="flight-time">20:50</div>
+                                <div class="flight-loc">臺中清泉崗機場 (RMQ)</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <button class="detail-btn" onclick="toggleDetail(this)">旅客名單與四據點住宿資訊 (含 Mapcode)</button>
@@ -293,6 +355,11 @@
                         <span class="tag move">🔄 轉機</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=那霸機場" target="_blank" class="loc-link">那霸機場 (OKA) 入境與轉機 📍</a></h3>
                         <p>15:55 抵達那霸機場辦理入境（停留 1 小時）；16:55 轉往國內線辦理登機手續（停留 2 小時），續飛東京羽田。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 轉機趣聞與必買推薦</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>那霸機場最初於 1933 年作為海軍飛行場啟用，戰後一度由美軍管轄，直到 1972 年沖繩回歸日本後才移交民用，現為連結沖繩離島與日本本土的重要樞紐。</p>
+                            <p><strong>🛍️ 必買伴手禮：</strong>國內線航廈 2 樓商場非常豐富，轉機空檔可先買旅途點心：<strong>御菓子御殿「元祖紅芋塔」</strong>、<strong>南風堂「雪鹽金楚糕（雪塩ちんすこう）」</strong>、沖繩黑糖與 <strong>Pork Tamago Onigiri（豬肉蛋飯糰）</strong>當作晚餐墊胃！</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -305,6 +372,10 @@
                         <span class="tag move">🛬 抵達</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=東京國際機場" target="_blank" class="loc-link">東京國際機場 (羽田機場 HND) 📍</a></h3>
                         <p>抵達羽田機場領取行李（停留約 1 小時），隨即搭車／京急線前往大鳥居飯店辦理入住。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 機場歷史小故事</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>羽田機場於 1931 年以「東京飛行場」之名開港，是日本歷史最悠久的民用國際機場之一。因鄰近東京市中心且起降準點率高，長年獲評為全球最乾淨與最準時的指標機場之一。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -368,7 +439,8 @@
                         <p>參拜鎌倉最具代表性的鶴岡八幡宮（停留約 1 小時 29 分）。</p>
                         <button class="detail-btn" onclick="toggleDetail(this)">📖 小故事與建議事項</button>
                         <div class="detail-content">
-                            <p><strong>📖 景點小故事：</strong>依據日本史料記載，鶴岡八幡宮由源賴義於 1063 年創建，1180 年由鎌倉幕府初代將軍源賴朝遷至現址，並修築直通由比濱海岸的「若宮大路」，奠定了武家古都鎌倉的城市格局。</p>
+                            <p><strong>📖 景點小故事：</strong>鶴岡八幡宮由源賴義於 1063 年創建，1180 年由鎌倉幕府初代將軍源賴朝遷至現址，並修築直通由比濱海岸的「若宮大路」，奠定了武家古都鎌倉的城市格局。八幡宮匾額上的「八」字其實是以<strong>兩隻面對面的鴿子</strong>繪成，因為鴿子在信仰中被視為八幡神的使者！</p>
+                            <p><strong>🛍️ 周邊必買：</strong>正因為八幡宮與鴿子的淵源，百年老店「豐島屋（1894 年創業）」便打造出鎌倉最具代表性的<strong>「鴿子奶油餅乾（鳩サブレー）」</strong>，八幡宮前亦有超人氣的<strong>鎌倉紅谷「小松鼠焦糖核桃餅（クルミッ子）」</strong>本店。</p>
                         </div>
                     </div>
                 </li>
@@ -398,6 +470,14 @@
                         <span class="tag food">🥖 麵包</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=鎌倉利々庵" target="_blank" class="loc-link">鎌倉利々庵 📍</a> ➔ <a href="https://www.google.com/maps/search/?api=1&query=小町通商店街+鎌倉" target="_blank" class="loc-link">小町通商店街 (12:59) 📍</a></h3>
                         <p>12:22 造訪鎌倉人氣麵包店「鎌倉利々庵」（停留 30 分鐘），接著步行 7 分鐘於 12:59 逛「小町通商店街」（停留 1 小時），14:00 步行 1 分鐘返回「鎌倉飯糰定食 熊貓」取車。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 小町通必買伴手禮清單</button>
+                        <div class="detail-content">
+                            <p><strong>📖 街區趣聞：</strong>小町通是與若宮大路平行的熱鬧商店街，從鎌倉站東口一路延伸至鶴岡八幡宮附近，聚集了百年和菓子老店、西洋甜點與在地特色小吃。</p>
+                            <p><strong>🛍️ 小町通必買物：</strong><br>
+                            1. <strong>鎌倉紅谷「小松鼠焦糖核桃餅（クルミッ子）」</strong>：手工熬製微苦焦糖與滿滿核桃，每日限量常提早售罄。<br>
+                            2. <strong>豐島屋「鴿子奶油餅乾（鳩サブレー）」</strong>：濃郁奶油酥脆口感，本店還有限定鴿子造型文具與環保袋。<br>
+                            3. <strong>鎌倉五郎本店「鎌倉半月夾心煎餅」</strong>：印有月兔圖案的酥脆半月煎餅，紅豆與抹茶奶油口味最經典，獨立包裝極適合分送。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -410,6 +490,10 @@
                         <span class="tag view">🌊 海岸</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=アップルパーク七里ガ浜2丁目第1" target="_blank" class="loc-link">アップルパーク七里ガ浜2丁目第1 (七里濱停靠賞景) 📍</a></h3>
                         <p>停靠七里濱海岸周邊（停留 35 分鐘，Mapcode：<span class="mc-code" onclick="copyMcCode(this)">8 180 353*23</span>），欣賞湘南海岸風光。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 七里濱小故事與趣聞</button>
+                        <div class="detail-content">
+                            <p><strong>📖 地名趣聞：</strong>「七里濱（七里ヶ浜）」位於稻村崎與小動岬之間，實際海岸線長度約 2.9 公里；之所以稱為「七里」，是因為古時關東地區採用 1 里等於 6 町（約 654 公尺）的「田舍里」算法，換算下來約 4.5 至 7 里而得名。晴天時可在此同時將湘南海岸、江之島、江之電與富士山收入眼底。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -422,6 +506,11 @@
                         <span class="tag view">⛩️ 海島</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=江の島江ノ電駐車場" target="_blank" class="loc-link">江の島江ノ電駐車場 📍</a> ➔ <a href="https://www.google.com/maps/search/?api=1&query=江島神社+辺津宮" target="_blank" class="loc-link">江島神社 邊津宮 (15:10) 📍</a></h3>
                         <p>14:57 停放江之島江ノ電駐車場（Mapcode：<span class="mc-code" onclick="copyMcCode(this)">15 178 458*71</span>），步行 13 分鐘抵達「江島神社 邊津宮」（停留 1 小時 30 分），16:52 步行 12 分鐘返回停車場取車。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 傳說小故事與必吃必買</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>依據《江嶋緣起》傳說，西元 552 年海底湧出沙島，天女降臨感化作惡的五頭龍，成為江之島的起源。江島神社供奉日本三大辯才天之一，「邊津宮」為島上三宮中最先抵達的社殿，境內設有「洗錢白龍王」池，相傳洗淨錢幣可招財運。</p>
+                            <p><strong>🛍️ 必吃必買：</strong>仲見世通上的<strong>現壓超大片「章魚仙貝（たこせんべい）」</strong>（用整隻章魚高壓現烤酥脆噴香）、紀之國屋本店的<strong>「女夫饅頭」</strong>，以及當地特色貝殼工藝小物。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -471,6 +560,10 @@
                         <span class="tag move">🅿️ 停車</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=タイムズ熱海来宮神社鳥居横" target="_blank" class="loc-link">タイムズ熱海来宮神社鳥居横 📍</a></h3>
                         <p>將車停放於來宮神社鳥居旁 Times 停車場（Mapcode：<span class="mc-code" onclick="copyMcCode(this)">116 653 490*78</span>），避開梅園門口排隊車陣。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 來宮神社大楠趣聞</button>
+                        <div class="detail-content">
+                            <p><strong>📖 順遊小故事：</strong>停車場就在「來宮神社」鳥居旁！境內矗立著樹齡超過 <strong>2,100 年</strong>的日本國家天然紀念物「大楠」巨木（樹幹周長約 24 公尺），自古相傳「<strong>繞大楠樹幹走一圈，壽命就能延長一年</strong>；心中默念願望繞一圈則能心想事成」，時間充裕很值得順路進來參拜。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -483,6 +576,11 @@
                         <span class="tag view">🌸 賞梅</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=熱海梅園" target="_blank" class="loc-link">熱海梅園 📍</a></h3>
                         <p>漫步於早春盛開的 60 品種、469 株梅花林與小橋流水間（停留 1 小時 30 分）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 熱海梅園歷史與必買</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>熱海梅園於 1886 年（明治 19 年）開園，由日本近代衛生學之父「長與專齋」提倡建造，主張以溫泉結合自然散步養生。園內擁有約 60 個品種、469 株梅樹（包含樹齡逾百年的古木），素有「日本第一早開梅花」美譽。</p>
+                            <p><strong>🛍️ 必買物：</strong>梅花祭期間園內攤販販售的熱呼呼<strong>甘酒</strong>、在地<strong>梅乾與梅子點心</strong>。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -495,6 +593,11 @@
                         <span class="tag food">🍮 老街</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=熱海銀座商店街" target="_blank" class="loc-link">熱海銀座商店街 📍</a></h3>
                         <p>漫步熱海懷舊銀座商店街享用午餐與人氣甜點（停留 1 小時），結束後步行 14 分鐘於 13:32 返回「タイムズ熱海来宮神社鳥居横」取車。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 商店街趣聞與必買推薦</button>
+                        <div class="detail-content">
+                            <p><strong>📖 街區小故事：</strong>熱海在昭和 30–40 年代曾是全日本最熱門的新婚蜜月聖地，熱海銀座商店街完整保留了當年復古懷舊的招牌與澡堂文化，近年更有許多新潮甜點店進駐老屋翻新。</p>
+                            <p><strong>🛍️ 必買必吃：</strong><strong>「熱海布丁 Cafe 2nd」</strong>（復古公共澡堂磁磚造景，必買河馬牛奶瓶裝焦糖布丁）、熱海在地<strong>傳統干物（一夜干竹筴魚、金目鯛）</strong>，以及老舖現蒸<strong>溫泉饅頭</strong>。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -507,6 +610,11 @@
                         <span class="tag view">🚠 絕景</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=大室山+第1駐車場" target="_blank" class="loc-link">大室山 第1駐車場 📍</a> ➔ <a href="https://www.google.com/maps/search/?api=1&query=大室山リフト" target="_blank" class="loc-link">大室山 (14:32) 📍</a></h3>
                         <p>14:29 停放大室山免費第 1 駐車場（Mapcode：<span class="mc-code" onclick="copyMcCode(this)">488 552 453*58</span>），步行 3 分鐘搭雙人纜車登頂漫步火山口環山步道（停留 1 小時 30 分），16:05 返回停車場取車。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 大室山小故事與必吃</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>標高 580 公尺的大室山是約 4,000 年前噴發形成的單成火山（休火山），因外型宛如倒扣的抹茶碗而被指定為日本國家天然紀念物，也是動畫《你的名字》隕石坑場景的視覺靈感參考之一。為保護山體草皮，禁止徒步登山，僅能搭纜車上山；每年 2 月會舉行擁有逾 700 年歷史的「山燒（燒山）」傳統儀式，2 月底造訪有機會看到剛燒過呈現焦黑絨毛質感、準備冒出春芽的獨特山景！</p>
+                            <p><strong>🍡 山頂必吃：</strong>山頂賣店的現烤<strong>「大室山三福糰子」</strong>（象徵大福、幸福、裕福）。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -556,6 +664,11 @@
                         <span class="tag view">🌸 賞梅</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=伊豆月ヶ瀬梅林" target="_blank" class="loc-link">月ヶ瀬梅林 (伊豆月瀨梅林梅祭) 📍</a></h3>
                         <p>漫步約 1,500 株紅白梅樹山丘（停留 1 小時，Mapcode：<span class="mc-code" onclick="copyMcCode(this)">248 890 126*18</span>），晴天可遠眺富士山與天城連山。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 月瀨梅林小故事與必買</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>伊豆月瀨梅林是伊豆半島規模最大的梅林之一，約 1,500 株梅樹依天城山麓斜坡而生，晴朗時站在制高點可同時將「紅白梅海、天城連山與遠方富士山」收進鏡頭。</p>
+                            <p><strong>🛍️ 必買物：</strong>梅祭會場與山腳「道の駅 伊豆月ケ瀬」販售的在地<strong>青梅果醬、手工梅乾、梅子羊羹</strong>，以及伊豆天城產的<strong>新鮮山葵醬與豬肉包（天城野豬肉名物）</strong>。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -568,6 +681,11 @@
                         <span class="tag view">🚠 絕景</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=伊豆パノラマパーク+碧テラス" target="_blank" class="loc-link">Panorama Park Parking Lot ➔ 伊豆全景公園 (11:29) 📍</a></h3>
                         <p>11:28 停放免費停車場（Mapcode：<span class="mc-code" onclick="copyMcCode(this)">116 366 711*18</span>），步行 1 分鐘搭高空纜車登頂碧露臺（碧テラス）飽覽富士山與駿河灣（停留 1 小時），12:30 返回停車場取車。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 葛城山歷史與碧露臺亮點</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>標高 452 公尺的葛城山自古被稱為「高天原」，山腳的伊豆長岡（古稱蛭小島）正是鎌倉幕府開創者源賴朝年輕時遭流放 20 年的歷史之地。山頂近年翻新打造的「碧露臺（Ao Terrace）」以三座湛藍水盤將天空、駿河灣與富士山連成一線，無風時更能映照出絕美的「水鏡逆富士」。</p>
+                            <p><strong>☕ 必吃必買：</strong>山頂「葛城珈琲」的靜岡焙茶拿鐵與富士山造型甜點，山麓伴手禮館亦販售豐富的靜岡茶葉與草莓點心。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -582,6 +700,7 @@
                         <p>享用柴窯現烤披薩、沼津海鮮義大利麵與伊豆無農藥地產蔬菜沙拉（停留 1 小時 30 分，Mapcode：<span class="mc-code" onclick="copyMcCode(this)">116 278 480*04</span>）。</p>
                         <button class="detail-btn" onclick="toggleDetail(this)">📖 小故事與建議事項</button>
                         <div class="detail-content">
+                            <p><strong>📖 名店小故事：</strong>店名「Nostrano」在義大利文中意為「我們在地自產的」。主廚將傳統日本木造古民家翻修為溫馨挑高空間，嚴選伊豆半島無農藥蔬菜、沼津與下田港直送海鮮，搭配正統柴燒披薩窯呈現伊豆風土義式料理。</p>
                             <p><strong>💡 營業與訂位提醒：</strong>午餐 11:30–14:00（週三、四公休，週日正常營業），附設免費停車位，建議事先致電（0558-81-4142 / 0558-79-3220）預訂 6 大 1 小座位。</p>
                         </div>
                     </div>
@@ -596,6 +715,14 @@
                         <span class="tag history">🎋 古鎮</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=修善寺+竹林の小径" target="_blank" class="loc-link">修善寺古鎮漫步：修善寺 ➔ 日枝神社 ➔ 独鈷の湯公園 ➔ 竹林小徑 📍</a></h3>
                         <p>14:17 停放修善寺有料駐車場（Mapcode：<span class="mc-code" onclick="copyMcCode(this)">116 186 084*02</span>），步行依序走訪：<strong>14:20 修善寺</strong>（1 小時）➔ <strong>15:23 日枝神社</strong>（15 分鐘）➔ <strong>15:41 独鈷の湯公園</strong>（20 分鐘）➔ <strong>16:04 竹林小徑</strong>（30 分鐘），16:39 步行 5 分鐘返回停車場取車。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 修善寺四大景點故事與必買</button>
+                        <div class="detail-content">
+                            <p><strong>📖 歷史與傳說：</strong><br>
+                            • <strong>修善寺＆獨鈷之湯：</strong>西元 807 年弘法大師（空海）見一名孝子在冰冷的桂川為病父洗浴，深受感動而以法器「獨鈷杵」敲擊川中岩石湧出靈泉，成為伊豆最古老的溫泉起源；此地亦是鎌倉幕府二代將軍源賴家遭幽禁遇害的歷史舞台。<br>
+                            • <strong>日枝神社：</strong>原為修善寺鬼門守護神社，境內樹齡逾 800 年的「子寶之杉（夫婦杉）」相傳從兩棵相連的杉樹之間穿過可祈求良緣與家庭和睦。<br>
+                            • <strong>竹林小徑＆五座朱紅戀人橋：</strong>橫跨桂川的渡月橋、虎溪橋、桂橋、楓橋、瀧下橋各象徵不同階段的戀愛祈願，竹林中央設有大型圓形竹床可仰望天空。</p>
+                            <p><strong>🛍️ 必買物：</strong>百年老店源樂的<strong>「黑米溫泉饅頭（胡麻饅頭）」</strong>、修善寺名產<strong>「生山葵霜淇淋／山葵漬」</strong>與修善寺醬油布丁。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -647,6 +774,10 @@
                         <p>09:39 停放 Aizawa Parking Lot（Mapcode：<span class="mc-code" onclick="copyMcCode(this)">248 299 263*13</span>），步行依序造訪：<strong>09:43 館橋</strong> ➔ <strong>09:52 河津桜並木 菜の花ロード</strong>（15 分鐘）➔ <strong>10:20 河津櫻 原木</strong>（1 小時）➔ <strong>11:38 栖足寺</strong>（30 分鐘，河津櫻御朱印），12:15 返回停車場取車。</p>
                         <button class="detail-btn" onclick="toggleDetail(this)">📖 小故事與拍攝攻略</button>
                         <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong><br>
+                            • <strong>河津櫻原木：</strong>1955 年當地居民飯田勝美在河津川畔偶然發現一株野生櫻花幼苗並移植於自家院中，成為全日本所有河津櫻的始祖！<br>
+                            • <strong>栖足寺（河童之寺）：</strong>相傳古時河津川裡有隻愛惡作劇的河童被村民抓獲，住持好心放走牠後，河童送上一個神奇的「河童之壺」報恩，因此該寺被暱稱為「河童之寺」，是御朱印愛好者必訪的秘境！</p>
+                            <p><strong>🛍️ 必買必吃：</strong>沿岸屋台的<strong>「粉紅櫻花鯛魚燒」</strong>、<strong>「伊豆鮮榨橘子汁」</strong>，以及栖足寺限定的<strong>「河童＆河津櫻特色御朱印」</strong>。</p>
                             <p><strong>📸 拍攝秘訣：</strong>將手機貼近金黃油菜花作夢幻前景，並善用 2x–5x 長焦鏡頭壓縮背景拍出滿版粉紅櫻花隧道；穿著白色、米色等柔和春色最出片。</p>
                         </div>
                     </div>
@@ -661,6 +792,11 @@
                         <span class="tag food">🥚 秘境</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=涅槃堂+桜見晴台+河津" target="_blank" class="loc-link">涅槃堂 駐車場 ➔ 涅槃堂桜見晴台 (12:21) 📍</a> ➔ <a href="https://www.google.com/maps/search/?api=1&query=峰温泉大噴湯公園" target="_blank" class="loc-link">峰温泉大噴湯公園 (13:09) 📍</a></h3>
                         <p>12:19 停放涅槃堂駐車場，步行 2 分鐘至「涅槃堂桜見晴台」俯瞰綿延櫻花並木（停留 30 分鐘）；接著移動 18 分鐘於 13:09 抵達「峰温泉大噴湯公園」看噴湯與體驗自煮溫泉蛋（停留 30 分鐘）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 峰溫泉奇觀與趣聞</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>峰溫泉於 1926 年（大正 15 年）掘鑿時伴隨巨響噴湧而出，至今每小時仍會以 100°C 高溫直衝 <strong>30 公尺高空</strong>（約 10 層樓高，每次持續約 1 分鐘，每日 7 次於半點噴發，如 13:30、14:30），是東洋屈指可數的天然自噴間歇泉！</p>
+                            <p><strong>🥚 必玩體驗：</strong>於園內賣店購買雞蛋（1 顆約 100 日圓，需買 2 顆以上），放入高溫溫泉池親手煮出滑嫩的<strong>「大噴湯溫泉蛋」</strong>，同時還可免費泡足湯。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -673,6 +809,11 @@
                         <span class="tag view">🌼 雙色</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=みなみの桜と菜の花まつり" target="_blank" class="loc-link">南伊豆町櫻花及油菜花祭 (青野川沿岸) 📍</a></h3>
                         <p>欣賞粉紅河津櫻與金黃油菜花交織的青野川春日畫卷（停留 1 小時 30 分，Mapcode：<span class="mc-code" onclick="copyMcCode(this)">633 224 521*32</span>）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 南伊豆花海小故事與必買</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>下賀茂溫泉是擁有高溫鹽泉的湯煙小鎮，青野川兩岸綿延約 2 公里、種植約 800 株河津櫻，相較於河津川本場人潮更少、步調更悠閒；鄰近的「日野油菜花田」則如金黃地毯般鋪滿農田。</p>
+                            <p><strong>🛍️ 必買物：</strong>「道の駅 下賀茂温泉 湯の花」內利用溫泉地熱栽培的<strong>南伊豆溫泉哈密瓜</strong>、在地現摘<strong>伊予柑／蜜柑</strong>與櫻花麻糬。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -722,6 +863,11 @@
                         <span class="tag view">🌸 絕景</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=西平畑公園+松田山ハーブガーデン" target="_blank" class="loc-link">西平畑公園 (河津桜) 📍</a></h3>
                         <p>拍攝「河津櫻、油菜花、足柄平原與富士山」四重同框絕景（停留 2 小時 30 分，Mapcode：<span class="mc-code" onclick="copyMcCode(this)">57 646 742*70</span>；花季若管制請停山下酒匂川親水廣場轉接駁車）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 西平畑公園趣聞與親子亮點</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>西平畑公園原為松田山半山腰的農作斜坡，後由當地居民親手種植約 360 株河津櫻並遍植油菜花，因正對富士山且無高樓遮蔽，獲選為「關東富士見百景」。</p>
+                            <p><strong>🚂 親子趣聞：</strong>園內藏有一條穿梭在櫻花隧道間的迷你蒸汽小火車<strong>「ふるさと鉄道（故鄉鐵道）」</strong>，還有超長戶外溜滑梯，非常適合帶小朋友同樂！</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -734,6 +880,11 @@
                         <span class="tag food">🐟 午餐</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=おさしみ天国+小田原海鮮ゴーゴー" target="_blank" class="loc-link">TOTOCO 小田原 駐車場 ➔ おさしみ天国・小田原海鮮ゴーゴー!! (13:51) 📍</a></h3>
                         <p>13:50 停放漁港之驛 TOTOCO 小田原駐車場（Mapcode：<span class="mc-code" onclick="copyMcCode(this)">57 227 681*76</span>），步行 1 分鐘大啖小田原漁港直送生魚片與海鮮自助餐（停留約 1 小時 43 分）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 TOTOCO 小田原故事與必買</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>2019 年開幕的「漁港之驛 TOTOCO 小田原」是日本第一座以漁港為主題的觀光交流設施，店名「TOTOCO」源自日文幼兒語稱魚為「とと（Toto）」與小田原漁港的結合。面對的相模灣因深海海溝與暖流交會，漁獲種類極為豐富。</p>
+                            <p><strong>🛍️ 1 樓必買物：</strong>小田原名產<strong>老舖魚板（蒲鉾／鈴廣等品牌）</strong>、現烤魚板棒、小田原海鮮仙貝與各式鮪魚／吻仔魚下飯拌料。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -746,6 +897,11 @@
                         <span class="tag shop">🛍️ 購物</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=御殿場プレミアム・アウトレット" target="_blank" class="loc-link">御殿場 Premium Outlets 📍</a></h3>
                         <p>於御殿場 Outlets 盡情購物並享用晚餐（停留約 4 小時，Mapcode：<span class="mc-code" onclick="copyMcCode(this)">50 806 427*15</span>）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 御殿場 Outlets 趣聞與購物建議</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點趣聞：</strong>2000 年開幕的御殿場 Premium Outlets，前身其實是 1974 年開業的「小田急御殿場ファミリーランド」遊樂園！園區最初刻意保留了一座遊樂園摩天輪作為地標，後來擴建為現今約 290 間店鋪的 Hill Side 區，成為日本最具代表性的富士山景觀 Outlets。</p>
+                            <p><strong>🛍️ 必買亮點：</strong>除各大歐美精品、Nike / New Balance / The North Face 運動戶外品牌外，館內亦有多款<strong>富士山限定版商品</strong>與 <strong>Pokémon Store</strong>（帶小朋友必逛）。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -795,6 +951,11 @@
                         <span class="tag history">⛩️ 湖景</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=箱根神社参拝駐車場" target="_blank" class="loc-link">箱根神社参拝駐車場 📍</a> ➔ <a href="https://www.google.com/maps/search/?api=1&query=箱根神社+平和の鳥居" target="_blank" class="loc-link">箱根神社 (09:53) 📍</a></h3>
                         <p>09:45 停放箱根神社参拝駐車場，步行 3 分鐘參拜箱根神社與拍攝湖上平和鳥居（停留 1 小時），10:56 返回停車場取車。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 箱根神社歷史與必買御守</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>箱根神社創建於西元 757 年（奈良時代），相傳高僧萬卷上人在此降伏蘆之湖作亂的九頭毒龍，使之轉化為守護湖泊的「九頭龍大神」。矗立於湖水中的朱紅<strong>「平和鳥居」</strong>建於 1952 年，為紀念皇太子明仁親王立儲禮與舊金山和約簽訂而立，匾額上的「平和」二字由當時首相吉田茂親筆題寫。</p>
+                            <p><strong>🛍️ 必買物：</strong>開運招福的<strong>「九頭龍御守」</strong>、可裝取境內靈泉的<strong>「龍神水專用瓶」</strong>，以及神社旁茶屋的<strong>「俺のうどん赤／五色麻糬（権現からめもち）」</strong>。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -809,6 +970,7 @@
                         <p>搭纜車登頂駒岳展望廣場與箱根元宮，眺望蘆之湖與富士山（停留 1 小時）。</p>
                         <button class="detail-btn" onclick="toggleDetail(this)">📖 票價與班距提醒</button>
                         <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>駒岳（標高 1,356 公尺）自古被視為神明降臨的山岳信仰聖地，山頂的「箱根元宮」為箱根神社的奧宮，殿旁有一塊名為「馬降石」的巨石，傳說古代白馬神明曾降臨於此，石面凹洞據說永遠積水不乾。</p>
                             <p><strong>🎫 票價與班距：</strong>每小時 00、20、40 分發車（單程 7 分鐘）。來回票成人 2,200 日圓、小學生 1,100 日圓、學齡前幼兒免費；箱根園停車費單日 1,200 日圓。遇強風停駛可轉往同園區「箱根園水族館」。</p>
                         </div>
                     </div>
@@ -823,6 +985,11 @@
                         <span class="tag food">🐟 午餐</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=Amimoto+Oba+162-18+Motohakone+Hakone" target="_blank" class="loc-link">Amimoto Oba (網元おおば) 📍</a></h3>
                         <p>享用元箱根在地午餐（停留 1 小時；營業 11:00–14:00，附免費停車場，支援現金與 PayPay）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 網元おおば故事與必點招牌</button>
+                        <div class="detail-content">
+                            <p><strong>📖 名店小故事：</strong>「網元おおば（Amimoto Oba）」是由蘆之湖漁夫直營的湖畔食堂，每日選用蘆之湖捕獲的新鮮湖魚入菜。店內提供附圖片的日英文平板點餐，非常友善海外旅客。</p>
+                            <p><strong>🍽️ 必點招牌：</strong>最具代表性的<strong>「公魚御膳（わかさぎ御膳，2,200 日圓）」</strong>一次吃到炸公魚、公魚天婦羅、南蠻漬與甘露煮；另有<strong>姬鱒（ヒメマス）鹽烤／奶油煎定食</strong>與寬麵條口感彈牙的<strong>「ひもかわうどん」</strong>（食材售完即提早打烊，建議準時抵達）。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -837,6 +1004,8 @@
                         <p>13:22 停放姥子站免費停車場（Mapcode：<span class="mc-code" onclick="copyMcCode(this)">57 241 814*51</span>），搭箱根空中纜車 11 分鐘於 13:38 抵達大涌谷站賞火山地貌與吃黑玉子（停留約 1 小時 53 分），再搭纜車 9 分鐘於 15:40 返回姥子站取車。</p>
                         <button class="detail-btn" onclick="toggleDetail(this)">📖 纜車費率與省錢備案</button>
                         <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>大涌谷由約 3,000 年前箱根火山最後一次水蒸氣噴發形成，江戶時代因白煙瀰漫、寸草不生而被稱為「地獄谷」；直到 1873 年明治天皇與皇后行幸前，才改名為較吉祥的「大涌谷」。名物<strong>「黑玉子」</strong>是因溫泉中的鐵質與硫化氫發生化學反應，在蛋殼表面形成黑色的「硫化鐵」，當地相傳<strong>「吃一顆延壽七年」</strong>！</p>
+                            <p><strong>🛍️ 必買物：</strong>大涌谷黑玉子館現煮<strong>黑玉子</strong>、限定<strong>黑玉子造型點心／黑色霜淇淋</strong>，以及溫泉硫磺入浴劑。</p>
                             <p><strong>🎫 纜車費率：</strong>箱根空中纜車採全區間均一運賃，往復券成人 3,000 日圓、小學生 1,000 日圓、幼兒免費（大涌谷站營業至 16:15）。若當日平日路況順暢欲省纜車費，亦可改直接開車上山頂大涌谷駐車場（單次 1,000 日圓，開放至 16:20）。</p>
                         </div>
                     </div>
@@ -876,6 +1045,12 @@
                         <span class="tag view">🌅 晨拍</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=富士吉田市営本町通り駐車場" target="_blank" class="loc-link">富士吉田市營本町通 (06:13) 📍</a> ➔ <a href="https://www.google.com/maps/search/?api=1&query=新倉山浅間公園" target="_blank" class="loc-link">新倉山淺間公園 (06:49) 📍</a> ➔ <a href="https://www.google.com/maps/search/?api=1&query=河口湖+大石公園" target="_blank" class="loc-link">大石公園 (07:35) 📍</a></h3>
                         <p>06:00 趁清晨無逆光與少人時段從 Rakuten STAY 出發：<strong>06:13 富士吉田市營本町通停車場</strong>（30 分鐘，拍下吉田本町通富士山街景）➔ <strong>06:49 新倉山淺間公園</strong>（30 分鐘，忠靈塔五重塔與富士山）➔ <strong>07:35 大石公園晨拍</strong>（40 分鐘）➔ <strong>08:32 返回 Rakuten STAY</strong> 集合與休息（30 分鐘）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 晨拍兩大名所小故事</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong><br>
+                            • <strong>富士吉田本町通（下吉田）：</strong>江戶至昭和時期因高級絲織品「甲斐絹」而繁榮一時，街道保留了昭和年代的商店招牌與電線，因道路筆直對準巨大的富士山而成為全球攝影迷朝聖的「日川時計店」街景。<br>
+                            • <strong>新倉山淺間公園：</strong>需爬上 <strong>398 階</strong>「咲くや姫階段」抵達展望台；醒目的朱紅五重塔「忠靈塔」建於 1963 年，為富士吉田市紀念戰沒者的慰靈塔，與富士山同框構成最具代表性的日本風景明信片。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -888,6 +1063,11 @@
                         <span class="tag history">💧 湧泉</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=忍野八海" target="_blank" class="loc-link">忍野八海 📍</a></h3>
                         <p>欣賞清澈見底的鈷藍色富士山湧泉池與在地小吃（停留 1 小時）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 忍野八海故事與必吃必買</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>忍野地區古時曾是名為「宇津湖」的湖泊，後來湖水乾涸形成盆地，而富士山的融雪歷經數十年地底熔岩層層過濾後，在村落中湧出八座澄澈見底的泉池，即為世界文化遺產構成資產「忍野八海」。</p>
+                            <p><strong>🛍️ 必吃必買：</strong>現烤香氣撲鼻的<strong>「艾草草餅（よもぎ餅）」</strong>、以富士山湧泉製作的<strong>名水豆腐</strong>、鹽烤岩魚，以及山梨鄉土料理<strong>餺飥麵（ほうとう）</strong>伴手禮包。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -900,6 +1080,11 @@
                         <span class="tag view">🌿 自然</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=河口湖+大石公園" target="_blank" class="loc-link">河口湖 大石公園 📍</a></h3>
                         <p>全員同遊河口湖北岸大石公園、自然生活館與富士大石ハナテラス（停留 1 小時 30 分）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 大石公園亮點與必買</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>河口湖北岸的「大石地區」因地形毫無高樓與山丘遮擋，能將河口湖與完整左右對稱的富士山一覽無遺。園區旁的「河口湖自然生活館」由當地農家經營，主打自產藍莓製品。</p>
+                            <p><strong>🛍️ 必吃必買：</strong>自然生活館的<strong>藍莓霜淇淋</strong>與<strong>手工藍莓果醬</strong>；隔壁歐風庭園商場「富士大石ハナテラス」的<strong>山梨麝香葡萄甜點與富士山吐司</strong>。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -912,6 +1097,11 @@
                         <span class="tag history">🏘️ 合掌村</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=西湖いやしの里根場" target="_blank" class="loc-link">西湖 療癒之里 根場 📍</a></h3>
                         <p>漫步茅草屋合掌造聚落與手作工藝館，拍攝茅草屋與富士山同框美景（停留 1 小時 30 分；3 月營業 09:00–17:00，大人 500 日圓、中小學生 250 日圓，免費停車）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 療癒之里根場歷史故事</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>西湖畔的「根場聚落」昔日以排列整齊的兜造（頭盔式）茅草屋聞名，被譽為日本最美聚落之一；然而 1966 年颱風引發大規模土石流沖毀了絕大多數民宅。當地居民歷經數十年心願，於 2006 年在原址重建 <strong>20 棟傳統茅草屋</strong>，打造出今日的「西湖 療癒之里 根場」，重現昔日與富士山相伴的農村風貌。</p>
+                            <p><strong>🛍️ 必玩必買：</strong>體驗傳統手工和紙、陶藝或武士盔甲／和服換裝拍照，並可選購在地手作雜貨與山梨農產點心。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -924,6 +1114,11 @@
                         <span class="tag view">🗻 秘境</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=本栖湖展望公園+駐車場" target="_blank" class="loc-link">本栖湖展望公園 駐車場 (14:27) 📍</a> ➔ <a href="https://www.google.com/maps/search/?api=1&query=中ノ倉峠展望地" target="_blank" class="loc-link">中之倉峠展望地 (15:09) 📍</a></h3>
                         <p>14:27 停放本栖湖展望公園駐車場（停留 40 分鐘），步行 2 分鐘至「中之倉峠展望地」朝聖日幣千元鈔票背面經典逆富士拍攝角度（停留 20 分鐘）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 千圓鈔票原景故事與登山提醒</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>本栖湖是富士五湖中最深（水深 121.6 公尺）且透明度最高的湖泊。日本傳奇攝影師<strong>岡田紅陽</strong>於 1935 年 5 月在此拍下名作《湖畔之春》，成為 1984 年五千圓鈔與野口英世版千圓鈔背面「逆富士」的經典原景！此外，停車場正對面的「浩庵露營場」更是人氣動漫<strong>《搖曳露營△》</strong>第 1 集聖地。</p>
+                            <p><strong>💡 現場貼心提醒：</strong>若要從停車場旁的登山道一路爬上「中之倉峠展望台」，全長約 680 公尺、坡度較陡且需時約 25–30 分鐘，請務必穿著防滑運動鞋；帶小朋友或長輩可視體力在湖畔展望公園欣賞同角度富士山即可（這是推論）。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -936,6 +1131,11 @@
                         <span class="tag view">☕ 休憩</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=ファミリーマート+富士宮朝霧店" target="_blank" class="loc-link">ファミリーマート 富士宮朝霧店 (朝霧高原富士山景觀超商) 📍</a></h3>
                         <p>於朝霧高原人氣富士山景觀全家便利商店休息喝咖啡、拍攝近距離富士山大景（停留 1 小時）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 朝霧高原趣聞與必買</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點趣聞：</strong>朝霧高原位於富士山西麓標高約 850 公尺處，因富士山火山灰形成的肥沃草原與清晨常起乳白色薄霧而得名，是靜岡縣首屈一指的酪農聖地。</p>
+                            <p><strong>🥛 必買必喝：</strong>在超商或周邊賣店一定要買一瓶當地直送的<strong>「朝霧高原鮮乳（朝霧牛乳）」</strong>與濃郁乳香點心，邊看超近距離的巨大富士山邊享用！</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -985,6 +1185,11 @@
                         <span class="tag shop">🥩 商圈</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=パークジャパン+吉祥寺本町第13" target="_blank" class="loc-link">パークジャパン 吉祥寺本町第13 📍</a> ➔ <a href="https://www.google.com/maps/search/?api=1&query=吉祥寺さとう" target="_blank" class="loc-link">吉祥寺商圈 (10:44) 📍</a></h3>
                         <p>10:33 停放「パークジャパン 吉祥寺本町第13」（Mapcode：<span class="mc-code" onclick="copyMcCode(this)">5 144 107*64</span>），步行 6 分鐘逛吉祥寺（Satou 黑毛和牛炸肉餅、太陽道商店街藥妝採買，停留 1 小時 30 分），12:19 返回取車。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 吉祥寺由來與必買推薦</button>
+                        <div class="detail-content">
+                            <p><strong>📖 地名趣聞：</strong>吉祥寺連年獲選「東京最想居住的街區」，但有趣的是<strong>吉祥寺裡其實沒有一座叫做「吉祥寺」的寺廟</strong>！原因是 1657 年江戶「明曆大火」燒毀了原位於水道橋的吉祥寺門前町，幕府安排受災居民遷往此處開墾新田，居民便以故鄉寺廟之名將新家園命名為「吉祥寺村」。</p>
+                            <p><strong>🛍️ 必吃必買：</strong>口琴橫丁旁的排隊名店<strong>「吉祥寺 Satou（さとう）」元祖圓形黑毛和牛炸肉餅</strong>（酥脆多汁、洋蔥香甜），以及太陽道商店街（Sun Road）內價格極具競爭力的藥妝店。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -997,6 +1202,11 @@
                         <span class="tag history">🐈 神社</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=三井のリパーク+アパホテル巣鴨駅前駐車場" target="_blank" class="loc-link">三井のリパーク アパホテル巣鴨駅前駐車場 📍</a> ➔ <a href="https://www.google.com/maps/search/?api=1&query=駒込妙義神社" target="_blank" class="loc-link">駒込 妙義神社 (14:23) 📍</a></h3>
                         <p>13:09 停放巢鴨站前 APA 飯店旁三井停車場（Mapcode：<span class="mc-code" onclick="copyMcCode(this)">823 716*46</span>，可於附近先享用午餐如 Tokiwa 食堂，停留 1 小時），步行 14 分鐘於 14:23 參拜「妙義神社」（社務所營業 09:00–16:00，必求黑貓勝守，停留 1 小時）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 黑貓戰勝傳說與必買御守</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>豐島區最古老的駒込妙義神社被尊稱為「戰勝之宮」。相傳室町時代築造江戶城的名將<strong>太田道灌</strong>在戰役中迷路陷入危機時，突然出現一隻<strong>黑貓</strong>向他招手引導，助其平安脫險並反敗為勝！正因這段傳說，境內末社「太田道灌靈社」前鎮座的不是傳統狛犬，而是全日本極為罕見的<strong>「狛貓」石像</strong>（一側獨貓、一側懷抱幼貓的親子貓）！</p>
+                            <p><strong>🛍️ 必買授與品：</strong>超人氣的<strong>黑貓造型「引導貓神籤」</strong>、必勝開運的<strong>「黑貓勝守」</strong>、季節限定<strong>透明御朱印</strong>，以及可親手畫上貓咪眼睛的趣味「貓咪繪馬」。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -1009,6 +1219,14 @@
                         <span class="tag food">🍡 老街</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=巣鴨地蔵通り商店街" target="_blank" class="loc-link">巢鴨地藏通商店街 📍</a></h3>
                         <p>悠閒逛「長輩的原宿」巢鴨地藏通商店街，可順訪「巢鴨 Tokiwa 食堂 本店」與世界甜點冠軍名店「Patisserie Yoshinori Asami」（停留 3 小時），18:46 步行 6 分鐘返回停車場取車。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 巢鴨老街故事與必買推薦</button>
+                        <div class="detail-content">
+                            <p><strong>📖 街區小故事：</strong>巢鴨地藏通商店街是江戶時代連接江戶與京都的「中山道」出城後第一個休憩站。街上信仰中心「高岩寺」供奉著相傳能治癒病痛的「拔刺地藏（とげぬき地蔵）」，長年吸引大量長輩參拜購物，因此被親切稱為「歐巴桑的原宿」。</p>
+                            <p><strong>🛍️ 必買名產：</strong><br>
+                            1. <strong>元祖「鹽大福（塩大福）」</strong>（みずの、伊勢屋等老舖）：微鹹外皮襯托紅豆泥清甜，甜而不膩。<br>
+                            2. <strong>マルジ「開運紅內褲（赤パンツ）」</strong>：巢鴨最具代表性的趣味伴手禮，據說穿上能帶來活力與元氣！<br>
+                            3. <strong>順遊美食：</strong>「巢鴨 Tokiwa 食堂」現炸竹筴魚定食，以及世界甜點大賽主廚的「Patisserie Yoshinori Asami」法式甜點與聖代。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -1033,6 +1251,11 @@
                         <span class="tag shop">🎮 夜遊</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=秋葉原" target="_blank" class="loc-link">秋葉原 📍</a></h3>
                         <p>夜間逛秋葉原電器街與動漫模型商圈（停留 1 小時 30 分）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 秋葉原地名趣聞與必逛</button>
+                        <div class="detail-content">
+                            <p><strong>📖 地名小故事：</strong>明治 2 年（1869 年）東京發生大火，明治政府在此闢建防火空地，並請來鎮火之神「秋葉權現」建社祈求免於火災，居民遂稱此地為「秋葉原（あきばはら）」。二戰後這裡從販售收音機零件的露天攤販起家，逐步演變為今日舉世聞名的電器、模型與動漫次文化聖地。</p>
+                            <p><strong>🛍️ 必逛必買：</strong>大型電器賣場（Yodobashi Akiba、Bic Camera）、動漫模型與扭蛋專賣店（Radio 會館、扭蛋會館），別忘了出示行程摘要中的日本折價券享免稅＋折扣！</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -1082,6 +1305,10 @@
                         <span class="tag view">🌸 賞櫻</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=木場公園+大横川" target="_blank" class="loc-link">木場公園 & 大橫川河津櫻 📍</a></h3>
                         <p>漫步木場公園與大橫川沿岸，欣賞盛開河津櫻、河面倒影與晴空塔同框，並享受悠閒野餐與公園放電時光（停留約 3 小時 30 分）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 木場公園歷史與賞櫻亮點</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>自江戶時代起，江東區「木場」因運河縱橫，一直是江戶城儲存與運送木材的「貯木場」重鎮；直到昭和 40 年代貯木場遷移至新木場後，這片廣大腹地便改建為綠意盎然的「都立木場公園」。緊鄰的大橫川沿岸種植了約 105 株河津櫻，初春盛開時能拍到<strong>粉紅櫻花、運河倒影與東京晴空塔</strong>同框的絕美下町景致，公園內也有大片草坪與兒童遊具適合小朋友放電。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -1094,6 +1321,11 @@
                         <span class="tag shop">🛍️ 購物</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=ららぽーとTOKYO-BAY+船橋市" target="_blank" class="loc-link">LaLaport 東京灣 (ららぽーと TOKYO-BAY) 📍</a></h3>
                         <p>於超大型一站式購物商場採買最後一批日系服飾、生活雜貨、親子用品與伴手禮（停留 2 小時）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 LaLaport 東京灣歷史與必買</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點小故事：</strong>位於千葉縣船橋市的「ららぽーと TOKYO-BAY」於 <strong>1981 年 4 月開幕</strong>，原址為昔日的「船橋健康中心」，它是日本郊外型美式大型購物中心的先驅！歷經多次擴建與翻新，目前擁有約 440～600 間專門店，規模名列日本國內最大等級。</p>
+                            <p><strong>🛍️ 必買亮點：</strong>涵蓋 UNIQLO、GU、無印良品、LoFt、Akachan Honpo（阿卡將本鋪）、Pokémon Center TOKYO-BAY（寶可夢中心）以及各式千葉在地花生伴手禮，記得善用最後 2 小時集中鎖定目標店鋪採買。</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -1143,6 +1375,11 @@
                         <span class="tag move">🛫 報到</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=羽田空港+第1ターミナル" target="_blank" class="loc-link">羽田機場 第 1 候機樓 (11:45) 📍</a> ➔ <a href="https://www.google.com/maps/search/?api=1&query=羽田空港+第3ターミナル" target="_blank" class="loc-link">第 3 航廈江戶小路 (12:25) 📍</a></h3>
                         <p>11:45 抵達羽田機場第 1 航廈辦理手續（停留 30 分鐘）➔ 12:25 搭接駁車（10 分鐘）前往第 3 航廈逛「江戶小路」與採買伴手禮（停留 1 小時）➔ 13:34 返回第 1 航廈登機口候機（停留 30 分鐘）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 江戶小路趣聞與羽田必買清單</button>
+                        <div class="detail-content">
+                            <p><strong>📖 景點亮點：</strong>羽田機場第 3 航廈 4 樓的「江戶小路」以江戶時代日本橋的傳統木造街景為藍本，打造出極具穿越感的「羽田日本橋」木橋與老舖商店街，是離境前感受江戶風情的最後一站。</p>
+                            <p><strong>🛍️ 羽田機場必買伴手禮：</strong><strong>NewYork Perfect Cheese（起司奶油脆餅）</strong>、<strong>東京香蕉（羽田機場限定蜂蜜香蕉等口味）</strong>、<strong>N.Y.C.SAND（焦糖夾心餅乾，第 1 航廈人氣名店）</strong>、<strong>Sugar Butter Tree（砂糖奶油樹）</strong>與各式日本全國名產禮盒！</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
@@ -1155,6 +1392,10 @@
                         <span class="tag move">🔄 轉機</span>
                         <h3><a href="https://www.google.com/maps/search/?api=1&query=那霸機場" target="_blank" class="loc-link">那霸機場 (OKA) 國際線轉機 📍</a></h3>
                         <p>17:00 抵達那霸機場（停留 1 小時），18:00 轉往國際線辦理出境與候機（停留 2 小時）。</p>
+                        <button class="detail-btn" onclick="toggleDetail(this)">📖 那霸回程轉機最後掃貨清單</button>
+                        <div class="detail-content">
+                            <p><strong>🛍️ 最後採買提醒：</strong>回程於那霸機場共有充裕的轉機空檔，若去程還沒買齊沖繩名產，可在轉往國際線前於國內線 2 樓大廳掃貨<strong>御菓子御殿紅芋塔</strong>、<strong>雪鹽金楚糕</strong>、<strong>石垣島辣油</strong>、<strong>沖繩風獅爺紀念小物</strong>與<strong>Orion 啤酒周邊</strong>，打包託運或手提帶回台灣！</p>
+                        </div>
                     </div>
                 </li>
                 <li class="move-connector">
